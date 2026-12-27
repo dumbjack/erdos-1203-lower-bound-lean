@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Lower Bound F(n) ≥ 1 - o(1) for Weighted Prime Factor Counts (Erdős Problem 1203)
+  description: Lean 4 formalization by Gemini Neon of Erdős Problem 1203 lower bound
+    Erdos1203.erdos_1203.variants.lower_bound from google-deepmind/formal-conjectures,
+    proving that F(n) = sup_k ω(n + k) * (log log k / log k) ≥ 1 - o(1) via an
+    elementary primorial witness and Chebyshev-type prime counting bound.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+  - 11A25
+sources:
+- title: A survey of problems in combinatorial number theory
+  authors:
+  - Paul Erdős
+  location: Ann. Discrete Math. 6 (1980), 89–115
+  type: paper
+  relationship: formalizes
+  note: Elementary lower bound F(n) ≥ 1 - o(1) noted for Erdős Problem #1203.
+- title: Erdős Problem #1203
+  authors:
+  - Thomas Bloom
+  location: https://www.erdosproblems.com/1203
+  type: other
+  relationship: background
+  note: Erdős Problems database entry for Problem #1203.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1203.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1203.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): Erdos1203.erdos_1203.variants.lower_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1203.lean
+  relationship: adapts
+  note: Adapted the statement(s) of Erdos1203.erdos_1203.variants.lower_bound for the standalone challenge.
+status:
+  scope: "Lean 4 formalization by Gemini Neon of Erdos1203.erdos_1203.variants.lower_bound from
+    google-deepmind/formal-conjectures, proving that for every ε > 0, F(n) ≥ 1 - ε holds
+    (in fact uniformly for all n) via a primorial divisibility witness."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos1203
+  statements:
+  - name: erdos_1203.variants.lower_bound
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/1203.lean.
